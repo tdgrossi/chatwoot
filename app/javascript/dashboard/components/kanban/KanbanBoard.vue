@@ -106,11 +106,11 @@ const handleBoardKeydown = event => {
 
 <template>
   <div
-    class="kanban-board-wrapper w-full overflow-x-auto overflow-y-hidden"
+    class="kanban-board-wrapper w-full max-w-full overflow-x-auto overflow-y-hidden"
     tabindex="0"
     @keydown="handleBoardKeydown"
   >
-    <div class="kanban-board flex gap-4 p-4 min-h-full">
+    <div class="kanban-board flex gap-4 p-4 min-w-0 md:w-auto">
       <!-- Unassigned column (leftmost, per D-05) -->
       <StageColumn
         :stage="{ id: 'unassigned', name: 'Unassigned', color: '#9CA3AF' }"

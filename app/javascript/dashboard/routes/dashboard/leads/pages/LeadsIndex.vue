@@ -9,6 +9,7 @@ import KanbanBoard from 'dashboard/components/kanban/KanbanBoard.vue';
 import StageManagementModal from 'dashboard/components/pipeline/StageManagementModal.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import DropdownMenu from 'dashboard/components-next/dropdown-menu/DropdownMenu.vue';
+import Checkbox from 'dashboard/components-next/checkbox/Checkbox.vue';
 import PipelineStatsPanel from 'dashboard/components/pipeline/PipelineStatsPanel.vue';
 import ContactSidebar from 'dashboard/components/pipeline/ContactSidebar.vue';
 
@@ -738,7 +739,7 @@ const formatDate = dateStr => {
 </script>
 
 <template>
-  <div class="leads-index">
+  <div class="leads-index w-full">
     <!-- Header with page title, filter, view toggle, and manage stages -->
     <div
       class="flex items-center justify-between px-4 py-3 border-b border-n-weak"
@@ -766,7 +767,9 @@ const formatDate = dateStr => {
         </div>
 
         <!-- View Toggle Button Group -->
-        <div class="flex gap-0 rounded-lg border border-n-weak overflow-hidden">
+        <div
+          class="hidden sm:flex gap-0 rounded-lg border border-n-weak overflow-hidden"
+        >
           <!-- Kanban toggle -->
           <Button
             ghost
@@ -801,6 +804,7 @@ const formatDate = dateStr => {
           variant="outline"
           color="slate"
           size="sm"
+          class="hidden md:inline-flex"
           @click="showManageStages = true"
         />
       </div>
@@ -858,8 +862,8 @@ const formatDate = dateStr => {
         :is-loading="isLoading"
         :selected-contact-ids="selectedContactIds"
         @drop="handleDrop"
-        @card-click="handleCardClick"
-        @card-select="toggleContactSelection"
+        @cardclick="handleCardClick"
+        @cardselect="toggleContactSelection"
       />
     </template>
 
@@ -914,16 +918,14 @@ const formatDate = dateStr => {
       </div>
 
       <!-- Actual list table -->
-      <div v-else class="overflow-auto leads-list-table">
+      <div v-else class="overflow-x-auto leads-list-table px-6">
         <table class="min-w-full table-auto divide-y divide-n-weak">
           <thead class="border-t border-n-weak bg-n-alpha-1 sticky top-0 z-10">
             <tr>
               <th class="py-3 ltr:pr-4 rtl:pl-4 text-start w-10">
-                <input
-                  type="checkbox"
-                  :checked="isAllSelected"
+                <Checkbox
+                  :model-value="isAllSelected"
                   :indeterminate="selectedCount > 0 && !isAllSelected"
-                  class="w-4 h-4 rounded border-n-slate-6 text-n-brand focus:ring-n-brand cursor-pointer"
                   @change="toggleAllSelection"
                 />
               </th>
@@ -945,7 +947,7 @@ const formatDate = dateStr => {
                 </button>
               </th>
               <!-- Email column (sortable) -->
-              <th class="py-3 ltr:pr-4 rtl:pl-4 text-start w-48">
+              <th class="hidden md:table-cell py-3 ltr:pr-4 rtl:pl-4 text-start w-48">
                 <button
                   class="text-xs font-semibold text-n-slate-12 uppercase tracking-wide flex items-center gap-1 hover:text-n-brand transition-colors"
                   @click="toggleSort('email')"
@@ -962,13 +964,13 @@ const formatDate = dateStr => {
                 </button>
               </th>
               <!-- Company column -->
-              <th class="py-3 ltr:pr-4 rtl:pl-4 text-start">
+              <th class="hidden md:table-cell py-3 ltr:pr-4 rtl:pl-4 text-start">
                 <span
                   class="text-xs font-semibold text-n-slate-12 uppercase tracking-wide"
                   >Company</span>
               </th>
               <!-- Phone column (not sortable) -->
-              <th class="py-3 ltr:pr-4 rtl:pl-4 text-start">
+              <th class="hidden lg:table-cell py-3 ltr:pr-4 rtl:pl-4 text-start">
                 <span
                   class="text-xs font-semibold text-n-slate-12 uppercase tracking-wide"
                   >Phone</span>
@@ -991,7 +993,7 @@ const formatDate = dateStr => {
                 </button>
               </th>
               <!-- Last Activity column (sortable) -->
-              <th class="py-3 ltr:pr-4 rtl:pl-4 text-start">
+              <th class="hidden lg:table-cell py-3 ltr:pr-4 rtl:pl-4 text-start">
                 <button
                   class="text-xs font-semibold text-n-slate-12 uppercase tracking-wide flex items-center gap-1 hover:text-n-brand transition-colors"
                   @click="toggleSort('last_activity_at')"
@@ -1008,7 +1010,7 @@ const formatDate = dateStr => {
                 </button>
               </th>
               <!-- Created column (sortable) -->
-              <th class="py-3 ltr:pr-4 rtl:pl-4 text-start">
+              <th class="hidden md:table-cell py-3 ltr:pr-4 rtl:pl-4 text-start">
                 <button
                   class="text-xs font-semibold text-n-slate-12 uppercase tracking-wide flex items-center gap-1 hover:text-n-brand transition-colors"
                   @click="toggleSort('created_at')"
@@ -1068,10 +1070,8 @@ const formatDate = dateStr => {
                 @click="handleRowClick(contact)"
               >
                 <td class="py-3 ltr:pr-4 rtl:pl-4 w-10" @click.stop>
-                  <input
-                    type="checkbox"
-                    :checked="selectedContactIds.includes(contact.id)"
-                    class="w-4 h-4 rounded border-n-slate-6 text-n-brand focus:ring-n-brand cursor-pointer"
+                  <Checkbox
+                    :model-value="selectedContactIds.includes(contact.id)"
                     @change="toggleContactSelection(contact.id)"
                   />
                 </td>
@@ -1080,17 +1080,17 @@ const formatDate = dateStr => {
                     class="text-sm font-medium text-n-slate-12 truncate block"
                     >{{ contact.name }}</span>
                 </td>
-                <td class="py-3 ltr:pr-4 rtl:pl-4 w-48">
+                <td class="hidden md:table-cell py-3 ltr:pr-4 rtl:pl-4 w-48">
                   <span class="text-sm text-n-slate-11 truncate block">{{
                     contact.email || '—'
                   }}</span>
                 </td>
-                <td class="py-3 ltr:pr-4 rtl:pl-4">
+                <td class="hidden md:table-cell py-3 ltr:pr-4 rtl:pl-4">
                   <span class="text-sm text-n-slate-11 truncate block">{{
                     contact.company?.name || '—'
                   }}</span>
                 </td>
-                <td class="py-3 ltr:pr-4 rtl:pl-4">
+                <td class="hidden lg:table-cell py-3 ltr:pr-4 rtl:pl-4">
                   <span class="text-sm text-n-slate-11 truncate block">{{
                     contact.phone_number || '—'
                   }}</span>
@@ -1118,12 +1118,12 @@ const formatDate = dateStr => {
 class="text-xs text-n-slate-11 italic"
                     >Unassigned</span>
                 </td>
-                <td class="py-3 ltr:pr-4 rtl:pl-4">
+                <td class="hidden lg:table-cell py-3 ltr:pr-4 rtl:pl-4">
                   <span class="text-sm text-n-slate-11">{{
                     formatDate(contact.last_activity_at)
                   }}</span>
                 </td>
-                <td class="py-3 ltr:pr-4 rtl:pl-4">
+                <td class="hidden md:table-cell py-3 ltr:pr-4 rtl:pl-4">
                   <span class="text-sm text-n-slate-11">{{
                     formatDate(contact.created_at)
                   }}</span>
