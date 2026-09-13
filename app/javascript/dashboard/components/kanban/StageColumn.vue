@@ -89,7 +89,7 @@ const onCardSelect = contactId => {
 
 <template>
   <div
-    class="stage-column flex flex-col flex-shrink-0 w-70"
+    class="stage-column flex flex-col flex-shrink-0 w-full md:w-70"
     :data-stage-id="isUnassigned ? 'unassigned' : stage.id"
     :data-column-index="columnIndex"
   >
@@ -183,10 +183,6 @@ const onCardSelect = contactId => {
 </template>
 
 <style scoped>
-.stage-column {
-  width: 280px;
-}
-
 .ghost {
   opacity: 0.7;
   background-color: rgb(var(--color-n-slate-4) / 0.4);

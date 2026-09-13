@@ -106,11 +106,11 @@ const handleBoardKeydown = event => {
 
 <template>
   <div
-    class="kanban-board-wrapper w-full max-w-full overflow-x-auto overflow-y-hidden"
+    class="kanban-board-wrapper w-full max-w-full overflow-x-hidden overflow-y-auto md:overflow-x-auto md:overflow-y-hidden"
     tabindex="0"
     @keydown="handleBoardKeydown"
   >
-    <div class="kanban-board flex gap-4 p-4 min-w-0 md:w-auto">
+    <div class="kanban-board flex flex-col gap-4 p-4 md:flex-row md:gap-4">
       <!-- Unassigned column (leftmost, per D-05) -->
       <StageColumn
         :stage="{ id: 'unassigned', name: 'Unassigned', color: '#9CA3AF' }"
@@ -151,10 +151,4 @@ const handleBoardKeydown = event => {
   min-height: calc(100vh - 12rem);
 }
 
-.kanban-board {
-  display: flex;
-  gap: 1rem;
-  padding: 1rem;
-  align-items: flex-start;
-}
 </style>
